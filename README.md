@@ -1,36 +1,38 @@
-# Traceroute: Yaseen Selemani's portfolio
+# Yaseen Selemani's portfolio
 
 **Live: [yaseen-selemani.pages.dev](https://yaseen-selemani.pages.dev)**
 
-The visitor is a packet. Scrolling routes it hop by hop from Soweto to "destination reached", through my field work, certifications, projects and lab write-ups.
+A one-screen portfolio where a patch panel is the menu. Plug the cable into a port and the screen below changes: Start, Experience, Projects, Skills, Certificates or Contact.
 
-![Hero: a dotted Earth with a pulsing beacon over Soweto](public/og.png)
+![The start screen: a patch panel with a blue cable plugged into Start](site/og.png)
 
-## What's in it
+## How it works
 
-- **Hero globe:** Three.js dotted Earth built from Natural Earth land data, with a Soweto beacon, great-circle arcs and a camera dive into Soweto on the first scroll. Loaded as a separate chunk only when motion is on and WebGL works.
-- **Network field:** hand-written Canvas 2D node cloud with perspective depth, scroll-speed warp, pointer interaction and a `YASEEN` particle finale. Halves its own node count if frames run slow.
-- **Scenes per hop:** a Devland ACL diagram where a staff packet is denied and a security packet reaches the NVR; a certification "checkpoint" that stamps each cert `PERMIT`; the WorkProof demo playing inside the title letters; a draggable patch cable for Tier One; a Wireshark-style labs table with a live hex dump.
-- **HUD:** real elapsed time since you started scrolling, hop count, a mini-map, and motion and sound toggles. Sound is synthesised with the Web Audio API and is off until you turn it on.
+- **No endless scroll.** On a computer every section fits one screen. On a phone the longer sections need a short scroll.
+- **Every section and project has its own link**, such as [`#projects/transnet-ransomware-research`](https://yaseen-selemani.pages.dev/#projects/transnet-ransomware-research), and the back button works.
+- **Keyboard:** the ports are real tabs. Use the left and right arrow keys to move between them.
+- **JavaScript off:** all the sections and projects show one after another.
 
-## Built to degrade well
+## Files
 
-- **Reduced motion** (the OS setting) is respected: a static, fully readable page, with a button to opt in to the full experience.
-- **JavaScript off:** all content is rendered to HTML at build time from `src/content.ts`, so everything still reads.
-- **No WebGL:** the globe is skipped and the 2D field takes the hero.
-- Measured on an Intel UHD 620 laptop: globe and field hold 60 fps.
+Plain HTML, CSS and JavaScript. No framework and no build step.
 
-## Stack
-
-Vite + TypeScript, no framework. Plain CSS. GSAP (ScrollTrigger, SplitText, ScrambleText, DrawSVG, MotionPath, Draggable), Lenis and Three.js. Hosted on Cloudflare Pages.
+| File | What it holds |
+|---|---|
+| `site/index.html` | All the text and links |
+| `site/style.css` | The design |
+| `site/app.js` | The cable, the ports, project filters and links |
 
 ## Run it
 
 ```bash
-npm install
-npm run dev        # local dev server
-npm run build      # geo self-check, type check, production build into dist/
-npm run landmask   # rebuild public/land-mask.png from Natural Earth (world-atlas)
+python -m http.server --directory site
 ```
 
-All copy and links live in [`src/content.ts`](src/content.ts).
+Then open http://localhost:8000. It is hosted on Cloudflare Pages:
+
+```bash
+npx wrangler pages deploy site --project-name yaseen-selemani --branch main
+```
+
+The first version, a scrolling "traceroute" with a 3D globe, is kept under the tag [`v1-traceroute`](https://github.com/yaseenselemane/yaseen-portfolio/tree/v1-traceroute).
