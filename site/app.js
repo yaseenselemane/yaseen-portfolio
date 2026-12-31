@@ -11,5 +11,7 @@ const go=()=>{const [d,s]=location.hash.slice(1).split('/');if(s)show(Math.max(0
 T.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+6)%6;pick(n);T[n].focus()}}});
 addEventListener('popstate',go);new ResizeObserver(()=>{from=box(T[cur].querySelector('.jack'));draw(from)}).observe(kit);
 const N=[...document.querySelectorAll('.names button')],V=[...document.querySelectorAll('.view article')],F=[...document.querySelectorAll('[data-f]')];
-const show=i=>{N.forEach((n,k)=>n.setAttribute('aria-pressed',k===i));V.forEach((v,k)=>v.hidden=k!==i)};N.forEach((n,i)=>n.onclick=()=>{show(i);history.replaceState(null,'','#'+V[i].id);if(innerWidth<=860)scr.scrollIntoView({block:'start',behavior:'smooth'})});show(0);
-F.forEach(f=>f.onclick=()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===f));N.forEach(n=>n.hidden=f.dataset.f!=='all'&&!n.dataset.k.split(' ').includes(f.dataset.f));if(N.find(n=>n.getAttribute('aria-pressed')==='true').hidden){show(N.findIndex(n=>!n.hidden))}});go();
+let group='';const filter=g=>{group=g;F.forEach(f=>f.setAttribute('aria-pressed',f.dataset.f===g));N.forEach(n=>n.hidden=!n.dataset.k.split(' ').includes(g))};
+// a link to a project outside the open list switches to a list that has it
+const show=i=>{const k=N[i].dataset.k.split(' ');if(!k.includes(group))filter(k[0]);N.forEach((n,x)=>n.setAttribute('aria-pressed',x===i));V.forEach((v,x)=>v.hidden=x!==i)};N.forEach((n,i)=>n.onclick=()=>{show(i);history.replaceState(null,'','#'+V[i].id);if(innerWidth<=860)scr.scrollIntoView({block:'start',behavior:'smooth'})});show(0);
+F.forEach(f=>f.onclick=()=>{filter(f.dataset.f);if(N.find(n=>n.getAttribute('aria-pressed')==='true').hidden)show(N.findIndex(n=>!n.hidden))});go();
